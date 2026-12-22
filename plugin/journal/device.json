@@ -1,0 +1,13 @@
+{
+  "title": "Mon journal",
+  "description": "Télécharge l'édition du jour à chaque mise en veille",
+  "events": {
+    "sleep.enter": {
+      "download": {
+        "url": "https://valentin-droid.github.io/mon-journal/journal.epub",
+        "dest": "/Mon journal.epub"
+      },
+      "toast": "Journal à jour"
+    }
+  }
+}
