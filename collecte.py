@@ -41,7 +41,10 @@ def flux(source, depuis):
         if t is None or t < depuis:
             continue
         lien = propre(g(r"<link>(.*?)</link>")) or html.unescape(g(r'<link[^>]*href="(.*?)"'))
-        out.append((t, propre(g(r"<title[^>]*>(.*?)</title>")), lien))
+        titre = propre(g(r"<title[^>]*>(.*?)</title>"))
+        if re.search(r"\d-?(alpha|beta|rc)\b", titre):  # préversions quotidiennes : du bruit
+            continue
+        out.append((t, titre, lien))
     return out
 
 
@@ -49,8 +52,20 @@ def hacker_news(depuis):
     u = ("https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=80&numericFilters="
          f"points%3E{CONF['hacker_news_points_min']},created_at_i%3E{int(depuis)}")
     hits = sorted(json.loads(lire(u))["hits"], key=lambda h: -h["points"])
-    return [(h["created_at_i"], f"[{h['points']} pts] {h['title']}",
-             h.get("url") or f"https://news.ycombinator.com/item?id={h['objectID']}") for h in hits]
+    fil = "https://news.ycombinator.com/item?id="
+    return [(h["created_at_i"], f"[{h['points']} pts, {h['num_comments']} commentaires : {fil}{h['objectID']}] {h['title']}",
+             h.get("url") or fil + h["objectID"]) for h in hits]
+
+
+def discussion(url):
+    """Texte d'un fil Hacker News : le sujet, puis les premiers commentaires et une réponse à chacun."""
+    d = json.loads(lire("https://hn.algolia.com/api/v1/items/" + re.search(r"id=(\d+)", url).group(1)))
+    out = [f"{d.get('title')} ({d.get('points')} points) {propre(d.get('text') or '')}"]
+    for c in d["children"][:25]:
+        if c.get("text"):
+            out.append(f"- {c['author']} : {propre(c['text'])[:600]}")
+            out += [f"    > {r['author']} : {propre(r['text'])[:350]}" for r in c["children"][:1] if r.get("text")]
+    return f"\n===== {url}\n" + "\n".join(out)[:12000]
 
 
 def titres():
@@ -75,6 +90,8 @@ def titres():
 
 def article(url):
     try:
+        if "news.ycombinator.com/item" in url:
+            return discussion(url)
         d = lire(url)
     except Exception as e:
         return f"\n===== {url}\nERREUR : {e}"

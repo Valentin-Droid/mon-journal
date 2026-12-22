@@ -1,20 +1,84 @@
 {
   "titre": "Mon journal",
-  "sujets": ["intelligence artificielle", "développement logiciel"],
+  "sujets": [
+    "outils IA pour coder",
+    "modèles et recherche IA"
+  ],
   "fenetre_heures": 36,
   "hacker_news_points_min": 120,
   "caracteres_par_article": 6000,
   "flux": [
-    {"nom": "OpenAI", "url": "https://openai.com/news/rss.xml"},
-    {"nom": "Mistral", "url": "https://mistral.ai/rss.xml"},
-    {"nom": "Hugging Face", "url": "https://huggingface.co/blog/feed.xml"},
-    {"nom": "Google DeepMind", "url": "https://deepmind.google/blog/rss.xml"},
-    {"nom": "Simon Willison", "url": "https://simonwillison.net/atom/everything/"},
-    {"nom": "GitHub", "url": "https://github.blog/feed/"},
-    {"nom": "The Verge IA", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"},
-    {"nom": "Ars Technica", "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"},
-    {"nom": "InfoQ", "url": "https://feed.infoq.com/"},
-    {"nom": "Lobsters", "url": "https://lobste.rs/rss"},
-    {"nom": "Next", "url": "https://next.ink/feed/"}
+    {
+      "nom": "OpenAI",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "nom": "Mistral",
+      "url": "https://mistral.ai/rss.xml"
+    },
+    {
+      "nom": "Hugging Face",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "nom": "Google DeepMind",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "nom": "Simon Willison",
+      "url": "https://simonwillison.net/atom/everything/"
+    },
+    {
+      "nom": "GitHub",
+      "url": "https://github.blog/feed/"
+    },
+    {
+      "nom": "The Verge IA",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    },
+    {
+      "nom": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/technology-lab"
+    },
+    {
+      "nom": "Lobsters",
+      "url": "https://lobste.rs/rss"
+    },
+    {
+      "nom": "Next",
+      "url": "https://next.ink/feed/"
+    },
+    {
+      "nom": "Claude Code (versions)",
+      "url": "https://github.com/anthropics/claude-code/releases.atom"
+    },
+    {
+      "nom": "Codex (versions)",
+      "url": "https://github.com/openai/codex/releases.atom"
+    },
+    {
+      "nom": "GitHub Changelog",
+      "url": "https://github.blog/changelog/feed/"
+    },
+    {
+      "nom": "Cursor",
+      "url": "https://cursor.com/changelog/rss.xml"
+    },
+    {
+      "nom": "Latent Space",
+      "url": "https://www.latent.space/feed"
+    },
+    {
+      "nom": "Google Research",
+      "url": "https://research.google/blog/rss/"
+    },
+    {
+      "nom": "Interconnects",
+      "url": "https://www.interconnects.ai/feed"
+    },
+    {
+      "nom": "InfoQ IA",
+      "url": "https://feed.infoq.com/ai-ml-data-eng/"
+    }
   ]
 }

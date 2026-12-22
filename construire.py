@@ -37,6 +37,12 @@ def sources(liste):
     return f'<p class="source">Sources : {liens}</p>'
 
 
+def reperes(liste):
+    if not liste:
+        return ""
+    return "<h2>Repères</h2>" + "".join(f'<p><b>{e(r["terme"])}</b> : {e(r["definition"])}</p>' for r in liste)
+
+
 def construire(ed, conf, sortie):
     d = dt.date.fromisoformat(ed["date"])
     date = f"{JOURS[d.weekday()]} {'1er' if d.day == 1 else d.day} {MOIS[d.month - 1]} {d.year}"
@@ -46,7 +52,7 @@ def construire(ed, conf, sortie):
         if not a["sources"] or not a["paragraphes"]:
             raise SystemExit(f"Article sans texte ou sans source : {a['titre']}")
         corps = (f'<p class="rubrique">{e(rubrique)}</p><h1>{e(a["titre"])}</h1>'
-                 + "".join(f"<p>{e(p)}</p>" for p in a["paragraphes"]) + sources(a["sources"]))
+                 + "".join(f"<p>{e(p)}</p>" for p in a["paragraphes"]) + reperes(a.get("reperes")) + sources(a["sources"]))
         n = f"a{len(pages) + 1:02}.xhtml"
         pages.append((n, a["titre"], page(a["titre"], corps)))
 
@@ -60,8 +66,11 @@ def construire(ed, conf, sortie):
         pages.append(("breves.xhtml", "En bref", page("En bref", corps)))
 
     sommaire = "".join(f'<li><a href="{n}">{e(t)}</a></li>' for n, t, _ in pages)
+    if len(ed["a_retenir"]) != 3:
+        raise SystemExit("« a_retenir » doit contenir exactement trois points.")
+    retenir = "".join(f"<li>{e(p)}</li>" for p in ed["a_retenir"])
     une = page(conf["titre"], f'<p class="titre">{e(conf["titre"])}</p><p class="date">{date}</p>'
-               f'<p>{e(ed["chapo"])}</p><h2>Au sommaire</h2><ul>{sommaire}</ul>'
+               f'<p>{e(ed["chapo"])}</p><h2>À retenir</h2><ul>{retenir}</ul><h2>Au sommaire</h2><ul>{sommaire}</ul>'
                '<p class="source">Rédigé automatiquement par Claude, un modèle d’Anthropic, à partir des sources citées.</p>')
     pages.insert(0, ("une.xhtml", "Sommaire", une))
 
@@ -92,7 +101,8 @@ def construire(ed, conf, sortie):
             z.writestr(f"OEBPS/{n}", c)
     if sortie.stat().st_size > MAX_OCTETS:
         raise SystemExit("EPUB au-delà de 1 Mo : la liseuse le refuserait.")
-    textes = [ed["chapo"], *ed["une"]["paragraphes"], *(p for r in ed["rubriques"] for a in r["articles"] for p in a["paragraphes"]),
+    textes = [ed["chapo"], *ed["a_retenir"], *ed["une"]["paragraphes"], *(p for r in ed["rubriques"] for a in r["articles"] for p in a["paragraphes"]),
+              *(r["definition"] for x in [ed["une"], *(a for y in ed["rubriques"] for a in y["articles"])] for r in x.get("reperes", [])),
               *(b["texte"] for b in ed.get("breves", []))]
     mots = sum(len(t.split()) for t in textes)
     print(f"{titre} : {len(pages)} pages, {mots} mots (~{round(mots / 220)} min), {sortie.stat().st_size // 1024} Ko")
@@ -103,6 +113,16 @@ if __name__ == "__main__":
     if ed["date"] != dt.date.today().isoformat() and "--force" not in sys.argv:
         raise SystemExit(f"edition.json est daté du {ed['date']}, pas d'aujourd'hui.")
     construire(ed, json.loads((ICI / "config.json").read_text()), ICI / "docs" / "journal.epub")
+    manquantes = {"Outil du jour", "Concept du jour", "Vu sur Hacker News"} - {r["nom"] for r in ed["rubriques"]}
+    if manquantes:
+        print("Attention, rubriques absentes :", ", ".join(sorted(manquantes)))
+    # Outils et concepts déjà présentés, pour ne pas les reprendre.
+    h = ICI / "historique.json"
+    passe = json.loads(h.read_text()) if h.exists() else {}
+    for r in ed["rubriques"]:
+        if r["nom"] in ("Outil du jour", "Concept du jour"):
+            passe.setdefault(r["nom"], {})[ed["date"]] = [a["titre"] for a in r["articles"]]
+    h.write_text(json.dumps(passe, indent=2, ensure_ascii=False))
     f = ICI / "deja-vu.json"
     vus = json.loads(f.read_text()) if f.exists() else []
     blocs = [ed["une"], *(a for r in ed["rubriques"] for a in r["articles"]), *ed.get("breves", [])]
