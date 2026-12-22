@@ -228,6 +228,46 @@
       ]
     },
     {
+      "nom": "Grandes voix",
+      "articles": [
+        {
+          "titre": "Felix Rieseberg : l'IA écrit mal, mais relit très bien",
+          "paragraphes": [
+            "Qui parle ? Felix Rieseberg travaille chez Anthropic, où il dirige l'ingénierie de Claude Cowork. Avant l'informatique, il a étudié la littérature allemande. Son billet, publié début décembre, part d'un aveu rare pour quelqu'un qui vend de l'IA : aucun laboratoire n'a résolu l'écriture. Il compare les textes entièrement générés à de la musique d'ascenseur.",
+            "Sa thèse est que beaucoup de gens utilisent mal l'outil. Ils imaginent que bien écrire relève du don, alors que les bons auteurs suivent des méthodes et retravaillent beaucoup. L'IA devient utile quand elle aide à suivre ces étapes, pas quand elle les remplace.",
+            "Première étape : savoir ce qu'on veut dire. Rieseberg dicte ses idées en vrac, puis demande au modèle de les lui reformuler, de le contredire comme un lecteur sceptique et de préciser à qui s'adresse le texte. Il lui interdit à ce stade de rédiger. C'est, selon lui, l'étape qui compte le plus dans la qualité finale.",
+            "Deuxième étape : le plan. Il fait d'abord le sien pour ne pas être influencé, puis demande trois ou quatre structures différentes. Troisième étape : un brouillon destiné à la poubelle, écrit par lui seul. Écrire lui sert à réfléchir, et il ne veut pas perdre ce bénéfice, même le jour où Claude écrira mieux que lui.",
+            "L'IA revient ensuite comme relectrice, dans une nouvelle conversation qui n'a pas vu naître le texte. Il lui demande où elle s'est perdue, quel paragraphe elle sauterait, quelles phrases ne servent à rien. Plus le texte compte pour lui, moins il la laisse réécrire.",
+            "Pourquoi l'écriture résiste-t-elle, alors que le code progresse si vite ? Un programme se teste, une preuve est juste ou fausse, mais rien ne valide automatiquement un beau paragraphe. Les modèles apprennent donc des notes données par des humains, qui préfèrent souvent le familier au surprenant. Et comme chaque réponse est notée seule, personne ne sanctionne la monotonie de l'ensemble.",
+            "À essayer : la méthode vaut aussi pour une documentation, un ticket ou une pull request. Écris ta version, ouvre une conversation neuve, et demande au modèle ce qu'il a compris. S'il se trompe, un collègue se trompera sans doute aussi."
+          ],
+          "sources": [
+            {
+              "nom": "Felix Rieseberg",
+              "url": "https://felixrieseberg.com/the-slop-machine-is-a-great-editor/"
+            }
+          ]
+        },
+        {
+          "titre": "Boris Cherny : quand coder va plus vite que planifier",
+          "paragraphes": [
+            "Qui parle ? Boris Cherny a créé Claude Code chez Anthropic. Il a donc un intérêt direct dans ce qu'il décrit. Dans un billet paru lundi, il affirme que nous entrons dans une « singularité du logiciel » : le moment où un programme devient plus rapide à construire qu'à planifier.",
+            "Son fil conducteur est la friction, c'est-à-dire tout ce qui sépare une idée d'une machine qui l'exécute. Le code machine en demandait énormément. Les langages comme Python l'ont réduite, et le nombre de développeurs comme de logiciels a explosé. Écrire une consigne en anglais ou en français serait l'étape suivante.",
+            "Il cite des chiffres internes : la part du code écrite par Claude chez Anthropic serait passée de quelques pour cent début 2025 à presque 100 % aujourd'hui. Un ingénieur produit y ferait le travail de dix à cent personnes d'il y a deux ans. Ces chiffres viennent de l'entreprise, et une quantité de code ne dit pas tout de sa valeur.",
+            "Le passage le plus utile concerne les ratés. En mars, il a livré un bug qui a rendu Claude oublieux pendant deux semaines, malgré les relectures humaines et automatiques. Sa réponse est de traiter chaque échec comme un nouveau test, puis d'automatiser sa prévention. L'accélération vient selon lui de là : trouver le goulot suivant, le supprimer, recommencer.",
+            "Conséquence sur l'organisation : son équipe a abandonné les feuilles de route à long terme, devenues fausses trop vite. Elle fixe un but et une méthode, puis laisse chacun choisir le chemin. Il reconnaît des limites : la coordination entre équipes reste lente, et il faut parfois beaucoup d'efforts pour guider le modèle vers un système cohérent.",
+            "Ce qu'on peut en retenir : la compétence qui prend de la valeur est de formuler clairement le problème, l'architecture et la façon de vérifier le résultat. Reste une question que le billet aborde peu : qui comprend et entretient tout ce code une fois qu'il est écrit ?"
+          ],
+          "sources": [
+            {
+              "nom": "Boris Cherny",
+              "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "nom": "Outil du jour",
       "articles": [
         {

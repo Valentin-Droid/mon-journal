@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Relève les sources du journal. Sans argument : titres récents. Avec des URL : texte des articles."""
+"""Relève les sources du journal. Sans argument : titres récents. Avec des URL : texte des articles (--long : en entier)."""
 import datetime as dt, email.utils, html, json, re, subprocess, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -44,6 +44,8 @@ def flux(source, depuis):
         titre = propre(g(r"<title[^>]*>(.*?)</title>"))
         if re.search(r"\d-?(alpha|beta|rc)\b", titre):  # préversions quotidiennes : du bruit
             continue
+        if source.get("exclure") and re.search(source["exclure"], lien):
+            continue
         out.append((t, titre, lien))
     return out
 
@@ -75,6 +77,10 @@ def titres():
     taches = [("Hacker News", lambda: hacker_news(depuis))]
     taches += [(s["nom"], lambda s=s: flux(s, depuis)) for s in CONF["flux"]]
 
+    # Blogs d'auteurs : peu de billets, donc une fenêtre bien plus longue.
+    vieux = time.time() - CONF["fenetre_auteurs_jours"] * 86400
+    taches += [(f"AUTEUR {s['nom']}, {s['role']}", lambda s=s: flux(s, vieux)) for s in CONF["auteurs"]]
+
     def essai(t):
         try:
             return t[0], t[1](), None
@@ -88,7 +94,7 @@ def titres():
                     print(f"{dt.datetime.fromtimestamp(t):%d/%m %H:%M} | {titre} | {lien}")
 
 
-def article(url):
+def article(url, limite=None):
     try:
         if "news.ycombinator.com/item" in url:
             return discussion(url)
@@ -99,11 +105,13 @@ def article(url):
     # Les cartes « à lire aussi » sont souvent des <article> : on garde le bloc le plus long.
     blocs = [propre(b) for b in re.findall(r"<(?:article|main)\b.*?</(?:article|main)>", d, re.S | re.I)]
     texte = max(blocs, key=len, default="")
-    return f"\n===== {url}\n{(texte if len(texte) > 800 else propre(d))[:CONF['caracteres_par_article']]}"
+    return f"\n===== {url}\n{(texte if len(texte) > 800 else propre(d))[:limite or CONF['caracteres_par_article']]}"
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if sys.argv[1:2] == ["--long"]:
+        print("\n".join(article(u, 40000) for u in sys.argv[2:]))
+    elif len(sys.argv) > 1:
         with ThreadPoolExecutor(6) as ex:
             print("\n".join(ex.map(article, sys.argv[1:])))
     else:

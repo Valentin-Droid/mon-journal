@@ -80,5 +80,74 @@
       "nom": "InfoQ IA",
       "url": "https://feed.infoq.com/ai-ml-data-eng/"
     }
+  ],
+  "fenetre_auteurs_jours": 90,
+  "auteurs": [
+    {
+      "nom": "Felix Rieseberg",
+      "role": "Anthropic, Claude Cowork",
+      "url": "https://felixrieseberg.com/feed"
+    },
+    {
+      "nom": "Boris Cherny",
+      "role": "Anthropic, créateur de Claude Code",
+      "url": "https://borischerny.com/feed.xml"
+    },
+    {
+      "nom": "Jack Clark",
+      "role": "cofondateur d'Anthropic, Import AI",
+      "url": "https://jack-clark.net/feed/"
+    },
+    {
+      "nom": "Matt Pocock",
+      "role": "formateur, AI Hero",
+      "url": "https://www.aihero.dev/rss.xml",
+      "exclure": "ai-coding-dictionary/|/workshops/|/newsletter|/subscribe|teaser"
+    },
+    {
+      "nom": "Andrej Karpathy",
+      "role": "chercheur en IA",
+      "url": "https://karpathy.bearblog.dev/feed/"
+    },
+    {
+      "nom": "Lilian Weng",
+      "role": "chercheuse en IA",
+      "url": "https://lilianweng.github.io/index.xml"
+    },
+    {
+      "nom": "Peter Steinberger",
+      "role": "OpenAI, créateur d'OpenClaw",
+      "url": "https://steipete.me/rss.xml"
+    },
+    {
+      "nom": "Armin Ronacher",
+      "role": "créateur de Flask",
+      "url": "https://lucumr.pocoo.org/feed.atom"
+    },
+    {
+      "nom": "Mitchell Hashimoto",
+      "role": "créateur de Ghostty",
+      "url": "https://mitchellh.com/feed.xml"
+    },
+    {
+      "nom": "Addy Osmani",
+      "role": "Anthropic, Claude Code ; ancien de Google",
+      "url": "https://addyosmani.com/rss.xml"
+    },
+    {
+      "nom": "Sean Goedecke",
+      "role": "ingénieur logiciel",
+      "url": "https://www.seangoedecke.com/rss.xml"
+    },
+    {
+      "nom": "Hamel Husain",
+      "role": "spécialiste de l'évaluation des IA",
+      "url": "https://hamel.dev/index.xml"
+    },
+    {
+      "nom": "Eugene Yan",
+      "role": "Anthropic ; ancien d'Amazon",
+      "url": "https://eugeneyan.com/rss/"
+    }
   ]
 }

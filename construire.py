@@ -113,14 +113,14 @@ if __name__ == "__main__":
     if ed["date"] != dt.date.today().isoformat() and "--force" not in sys.argv:
         raise SystemExit(f"edition.json est daté du {ed['date']}, pas d'aujourd'hui.")
     construire(ed, json.loads((ICI / "config.json").read_text()), ICI / "docs" / "journal.epub")
-    manquantes = {"Outil du jour", "Concept du jour", "Vu sur Hacker News"} - {r["nom"] for r in ed["rubriques"]}
+    manquantes = {"Grandes voix", "Outil du jour", "Concept du jour", "Vu sur Hacker News"} - {r["nom"] for r in ed["rubriques"]}
     if manquantes:
         print("Attention, rubriques absentes :", ", ".join(sorted(manquantes)))
     # Outils et concepts déjà présentés, pour ne pas les reprendre.
     h = ICI / "historique.json"
     passe = json.loads(h.read_text()) if h.exists() else {}
     for r in ed["rubriques"]:
-        if r["nom"] in ("Outil du jour", "Concept du jour"):
+        if r["nom"] in ("Grandes voix", "Outil du jour", "Concept du jour"):
             passe.setdefault(r["nom"], {})[ed["date"]] = [a["titre"] for a in r["articles"]]
     h.write_text(json.dumps(passe, indent=2, ensure_ascii=False))
     f = ICI / "deja-vu.json"
