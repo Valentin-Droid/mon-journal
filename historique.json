@@ -5,6 +5,9 @@
     ],
     "2026-12-23": [
       "container, les conteneurs Linux selon Apple"
+    ],
+    "2026-12-24": [
+      "Omnigent, une tour de contrôle pour plusieurs agents"
     ]
   },
   "Concept du jour": {
@@ -13,6 +16,9 @@
     ],
     "2026-12-23": [
       "Le post-entraînement, ou comment un modèle apprend à se tenir"
+    ],
+    "2026-12-24": [
+      "Le décodage contraint, ou forcer un modèle à remplir le formulaire"
     ]
   },
   "Grandes voix": {
@@ -22,6 +28,9 @@
     ],
     "2026-12-23": [
       "Hamel Husain : ne crois pas un classement sans lire les copies"
+    ],
+    "2026-12-24": [
+      "Armin Ronacher : des langages que plus personne n'habite"
     ]
   }
 }
