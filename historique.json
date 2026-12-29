@@ -11,6 +11,9 @@
     ],
     "2026-12-28": [
       "agents-sandbox, un ordinateur jetable pour ton agent"
+    ],
+    "2026-12-29": [
+      "skills, un gestionnaire pour les savoir-faire de tes agents"
     ]
   },
   "Concept du jour": {
@@ -25,6 +28,9 @@
     ],
     "2026-12-28": [
       "La quantification, ou arrondir un modèle pour le faire tenir"
+    ],
+    "2026-12-29": [
+      "La preuve formelle, ou faire vérifier un raisonnement par une machine"
     ]
   },
   "Grandes voix": {
@@ -40,6 +46,9 @@
     ],
     "2026-12-28": [
       "Sean Goedecke : garder des ingénieurs, même avec des agents"
+    ],
+    "2026-12-29": [
+      "Eugene Yan : une bonne moyenne ne fait pas un agent fiable"
     ]
   }
 }
