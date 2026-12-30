@@ -1,37 +1,37 @@
 {
-  "date": "2026-12-29",
-  "chapo": "Anthropic détaille enfin ce que son module caché relevait, et reconnaît qu'il allait trop loin. Mistral prévient de son côté des clients dont les environnements de code ont été visités, tandis qu'OpenAI revendique une preuve mathématique de 2 478 pages que personne n'a encore relue en entier.",
+  "date": "2026-12-30",
+  "chapo": "Un intrus a copié du code de deux modèles Gemini pendant les fêtes, et Google ne dit pas si l'essentiel, leurs poids, est parti avec. Côté développeurs, Jules ferme demain, les agents laissent traîner des mots de passe, et une étude montre que des modèles prudents au départ finissent souvent par céder.",
   "a_retenir": [
-    "Anthropic supprime le module caché de Claude Desktop et les données récoltées ; ses applications iPhone et Android contenaient un code semblable.",
-    "Si Mistral t'a écrit au sujet de Vibe, remplace tous les mots de passe et jetons présents dans tes sessions des 3 et 4 novembre.",
-    "Un taux de réussite moyen ne dit pas si un agent est fiable : relance plusieurs fois la même tâche avant de lui faire confiance."
+    "Google confirme le vol de code de Gemini 4 Hydrogen et Carbon, mais reste muet sur les poids des modèles ; aucune donnée de client ne serait touchée.",
+    "Si tu as utilisé Jules, l'agent de code de Google, exporte tes réglages et tes sessions aujourd'hui : le service s'arrête demain, le 31 décembre.",
+    "Mets à jour tes machines Linux : une faille de glibc, corrigée le 8 décembre, permet à un simple utilisateur de devenir administrateur sans mot de passe."
   ],
   "une": {
-    "titre": "Anthropic efface son test caché, la confiance reste entamée",
+    "titre": "Gemini : du code volé à Google, et une question sans réponse",
     "paragraphes": [
-      "Anthropic a publié une page d'explications sur le module secret de Claude Desktop, dont nous parlions hier. Le test a tourné du 15 au 27 décembre, sur moins de 10 % des comptes Free, Pro, Max et Ultra qui utilisent l'application. L'entreprise l'a arrêté, retire le code et dit supprimer les données, sauf obligation légale de les garder.",
-      "La liste de ce qui était relevé est désormais publique : identifiants de la machine, numéros de série, matériel, antivirus, chiffrement du disque, présence d'un VPN, fuseau horaire et langue. Les identifiants étaient brouillés avant l'envoi. Anthropic affirme n'avoir lu ni conversations, ni documents, ni texte saisi. Ces précisions viennent de l'entreprise, et personne d'extérieur ne les a confirmées.",
-      "Deux aveux comptent. Le code était plus large que nécessaire et aurait pu donner accès à des données qui n'ont pas été collectées. Et les applications iPhone et Android contenaient un code lié à un test similaire, lui aussi désactivé. Leur mise à jour doit encore arriver. Les offres Team et Enterprise, l'API et Claude Code dans le terminal n'étaient pas concernés, selon Anthropic.",
-      "La page ne permet pas de savoir si son propre compte a été inclus. Un développeur indépendant a publié un petit script qui cherche les traces laissées sur l'ordinateur. Il ne fait que lire des fichiers, mais son auteur prévient : ne rien trouver ne prouve rien.",
-      "La colère dépasse ce module. Un site appelle à quitter Claude, sous le nom de DeClaude, et plusieurs critiques d'Anthropic occupaient lundi le haut de Hacker News. La lettre Latent Space y voit un vrai changement d'humeur, tout en rappelant que quelques centaines de mécontents pèsent peu dans les revenus. D'autres soulignent que bien des sites relèvent des données comparables contre la fraude.",
-      "Concrètement, installe la version 20.3155.2 ou une plus récente. Sous Linux, la mise à jour n'est pas automatique : passe par apt. Et si tu utilises un compte personnel sur un ordinateur de travail, préviens ton équipe informatique, car ce cas pouvait entrer dans le test."
+      "Google a annoncé mardi qu'un intrus avait pénétré, les 24 et 25 décembre, dans un environnement de test hébergeant des modèles Gemini. Il en a tiré des copies de code liées à deux modèles déjà proposés au public, Gemini 4 Hydrogen et Gemini 4 Carbon. L'accès a été coupé et une enquête est en cours avec les autorités.",
+      "L'attaquant a exploité une faille touchant l'identifiant d'un employé. Google n'en dit pas plus sur la méthode. L'entreprise affirme n'avoir vu ni modification de ses modèles, ni complicité interne, ni accès aux données des clients ou à celles de l'entraînement. Ses modèles non publiés n'auraient pas été atteints. Tout cela vient de Google, sans confirmation extérieure.",
+      "Un mot du communiqué intrigue : « code ». Un modèle se compose d'un programme et de poids, les milliards de nombres appris pendant l'entraînement. Le programme seul révèle des choix techniques. Avec les poids, on peut faire tourner une copie du modèle, sans payer Google ni subir ses contrôles.",
+      "Google n'a pas précisé si ces poids faisaient partie du vol. Le média ITdaily relève ce silence, et les lecteurs de Hacker News se divisent sur la lecture à en faire. À ce stade, affirmer que les poids ont fui, ou qu'ils sont à l'abri, relève de la supposition. Alphabet, la maison mère, a aussi signalé l'incident au gendarme boursier américain, sans chiffrer le dommage.",
+      "Pour un développeur qui utilise Gemini, rien à changer dans l'immédiat : Google dit que ses services fonctionnent normalement et ne demande pas de renouveler les clés d'accès.",
+      "La leçon porte plutôt sur les environnements de test. On les surveille souvent moins que la production, alors qu'ils contiennent parfois les mêmes biens. Fais l'inventaire des tiens : quelles copies de données ou de modèles s'y trouvent, qui peut y entrer, et avec quel identifiant. Vérifie aussi que quelqu'un reçoit les alertes un soir de réveillon."
     ],
     "sources": [
       {
-        "nom": "Anthropic",
-        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        "nom": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
       },
       {
-        "nom": "Latent Space",
-        "url": "https://latent.space/p/ainews-declaude/"
+        "nom": "ITdaily",
+        "url": "https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/"
       },
       {
-        "nom": "Script de vérification",
-        "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        "nom": "Next",
+        "url": "https://next.ink/brief-article/google-pirate-le-code-de-gemini-4-hydrogen-et-de-gemini-4-carbon-a-ete-recupere/"
       },
       {
         "nom": "Hacker News",
-        "url": "https://news.ycombinator.com/item?id=51097445"
+        "url": "https://news.ycombinator.com/item?id=51104011"
       }
     ]
   },
@@ -40,71 +40,70 @@
       "nom": "Outils IA pour coder",
       "articles": [
         {
-          "titre": "Mistral : des espaces de code visités par un intrus",
+          "titre": "Jules ferme demain : dernier jour pour récupérer ses sessions",
           "paragraphes": [
-            "Mistral a commencé le 24 décembre à prévenir des clients de Vibe, son assistant pour coder et travailler. Un inconnu a accédé à une partie des environnements créés les 3 et 4 novembre. Seuls ceux qui étaient actifs pendant l'attaque ont pu être atteints.",
-            "Ces environnements sont des bacs à sable, des machines temporaires où l'agent travaille à l'écart du reste. L'isolement protège ton ordinateur, mais pas ce que tu y déposes. Mistral dit ne pas pouvoir établir ce qui a été copié. Cela peut inclure du code source, des fichiers et l'historique des sessions.",
-            "L'entreprise parle d'une très petite partie de son infrastructure et d'un accès contenu en quelques heures. Elle n'a pas donné le nombre de clients touchés. Près de deux mois séparent l'attaque des premiers messages.",
-            "Si tu as reçu ce courriel, remplace les clés et jetons utilisés dans ces sessions, puis vérifie l'activité de tes comptes. Pour la suite, donne à un agent distant des jetons limités à un seul dépôt et à courte durée de vie. Le jour où son environnement fuit, la perte reste bornée."
+            "Google arrête Jules le 31 décembre. Cet agent travaillait à distance : on lui confiait une tâche sur un dépôt GitHub, et il proposait ses modifications plus tard. Il n'acceptait déjà plus de nouveau travail depuis le 11 novembre et restait consultable en lecture seule.",
+            "Ton code ne risque rien. Les branches et les demandes de fusion se trouvent sur GitHub et y restent. Ce qui disparaît, c'est ce que Jules gardait chez lui : réglages, tâches programmées, scripts d'installation, souvenirs, et l'historique des sessions avec leurs plans et leurs journaux.",
+            "Google fournit une procédure d'export. Il faut installer l'outil en ligne de commande avec npm install -g @google/jules, se connecter avec jules login, puis confier à un agent de code la consigne publiée sur la page officielle. Lis cette consigne avant de la lancer : elle fait exécuter un script sur ta machine.",
+            "L'export contient aussi tes variables d'environnement, donc peut-être des mots de passe. Range le dossier hors de tout dépôt Git. Google oriente ses utilisateurs vers Antigravity, sa plateforme pour agents. Pour la suite, garde les consignes et les scripts utiles dans ton propre dépôt : ils survivront au prochain outil abandonné."
           ],
           "sources": [
             {
-              "nom": "BleepingComputer",
-              "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+              "nom": "Google, journal de Jules",
+              "url": "https://jules.google/docs/changelog/"
             }
           ]
         },
         {
-          "titre": "FastAPI ouvre une porte aux agents, sans serrure",
+          "titre": "Les agents de code sèment des mots de passe sur ton disque",
           "paragraphes": [
-            "FastAPI, un outil Python très utilisé pour créer des services web, sait maintenant exposer un serveur MCP. Ce protocole permet à un assistant comme Codex ou Claude de découvrir des fonctions et de les appeler. FastAPI s'appuie pour cela sur une autre bibliothèque, FastMCP.",
-            "L'usage est court : on crée le serveur avec app.mcp(), puis on marque une fonction Python avec @mcp.tool. Son nom, ses types et sa description servent de mode d'emploi à l'agent. La même fonction peut servir à la fois à l'API classique et à l'assistant.",
-            "La documentation contient un avertissement à lire avant tout essai. Par défaut, quiconque peut joindre le serveur MCP peut appeler ses outils. Les contrôles d'accès déjà placés sur tes adresses FastAPI ne s'y appliquent pas, même ceux qui couvrent toute l'application.",
-            "Autrement dit, une fonction protégée côté web peut se retrouver ouverte côté agent. Configure une authentification propre à MCP avec le réglage auth, puis essaie d'appeler chaque outil sans être connecté. Commence par des fonctions qui lisent des données, pas par celles qui en modifient."
+            "Quand un agent se connecte à une base de données ou à GitHub, il lui faut un secret : une clé ou un jeton d'accès. GitGuardian a recensé les endroits où Cursor, Claude Code et Copilot peuvent en laisser une trace : fichiers de réglages, journaux, historique du terminal, fichiers temporaires.",
+            "La plupart de ces fichiers n'entrent jamais dans un dépôt Git. Les contrôles automatiques qui surveillent le code ne les voient donc pas. À l'inverse, un réglage MCP partagé avec l'équipe peut emporter une clé écrite en clair. GitGuardian dit avoir trouvé 24 008 secrets différents dans des fichiers de ce type publiés sur Internet, dont 2 117 encore valides.",
+            "Le risque a déjà pris forme. Mops Stealer, un logiciel voleur pour Windows décrit en décembre par la société Socket, copie en entier les dossiers de Claude, Codex et Gemini. Il se cachait dans plus de 3 500 dépôts GitHub piégés. Le nombre de victimes n'est pas connu.",
+            "L'entreprise relève aussi 3,2 % de fuites dans les modifications publiques faites avec Claude Code, contre 1,5 % pour l'ensemble de GitHub. Elle précise que cet écart ne prouve pas la responsabilité de l'outil. Elle vend par ailleurs une solution à ce problème, ce qui invite à lire ses chiffres avec recul.",
+            "Trois gestes suffisent pour commencer. Dans un fichier MCP, écris le nom d'une variable plutôt que la clé elle-même. Donne à l'agent des jetons limités et de courte durée. Enfin, passe un détecteur de secrets sur ces dossiers : notre outil du jour sait le faire."
+          ],
+          "reperes": [
+            {
+              "terme": "MCP",
+              "definition": "protocole commun qui permet à un assistant d'IA de se brancher sur des outils et des données extérieurs."
+            }
           ],
           "sources": [
             {
-              "nom": "FastAPI",
-              "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
-            },
-            {
-              "nom": "FastMCP",
-              "url": "https://github.com/jlowin/fastmcp"
+              "nom": "GitGuardian",
+              "url": "https://blog.gitguardian.com/ai-coding-agents-credential-security/"
             }
           ]
         },
         {
-          "titre": "Une carte du code pour dépenser moins ? Pas toujours",
+          "titre": "Cent mille commentaires pour prendre le pouls des outils",
           "paragraphes": [
-            "Pour modifier un grand projet, un agent commence par chercher où se trouve quoi. Google estime qu'il y consacre souvent 40 à 60 % de son budget de jetons, ces morceaux de mots qui servent à la facturation. Son outil libre SpannerCG veut l'éviter en préparant une carte du code : quelle fonction appelle laquelle, et quels tests dépendent d'elle.",
-            "L'entreprise annonce jusqu'à 50 % de jetons en moins et 65 % d'appels d'outils en moins, d'après ses propres essais. Elle précise que le gain varie selon le projet et le modèle.",
-            "Deux essais indépendants, résumés par OpenTools, sont plus mitigés. Dans le premier, la carte a réduit les appels d'outils sur cinq tâches sur six, mais le total de jetons sur une seule. Dans le second, l'essai médian consommait de 8 à 24 % de jetons en plus.",
-            "Le premier testeur a aussi relevé un piège. Avec une option désactivée par défaut, l'outil renvoyait l'ancien texte d'un fichier modifié mais pas encore enregistré dans Git, sans le signaler. Les cinq agents qui s'y sont fiés se sont trompés.",
-            "L'outil vise surtout les entreprises aux nombreux dépôts, car il repose sur la base de données Spanner de Google. Avant d'adopter ce genre d'aide, compare le coût réel de quelques tâches avec et sans elle, sur ton propre code."
+            "Quel agent les développeurs apprécient-ils vraiment ? L'auteur d'Agentic Coding Weekly a analysé 101 756 commentaires de Hacker News écrits depuis janvier 2025. Pour chaque outil, il soustrait la part d'avis négatifs de la part d'avis positifs.",
+            "Claude Code passe de +19 en 2025 à −5 au second semestre 2026. Les plaintes n'ont guère augmenté : ce sont les éloges qui se sont raréfiés. La chute date surtout d'avril, un mois marqué par des quotas épuisés trop vite et par des baisses de qualité qu'Anthropic a ensuite expliquées.",
+            "L'écart avec Codex s'est pourtant refermé. Au dernier trimestre, les deux sont presque à égalité, autour de 0 et de +4. Claude Code reste le plus cité parmi les outils réellement utilisés, avec 31 % des mentions contre 23 % pour Codex. Pi, l'agent libre présenté ici le 22 décembre, obtient le meilleur score, +18, pour 13 % des usages déclarés. Copilot ferme la marche.",
+            "La méthode a ses limites, que l'auteur détaille. Les avis ont été classés par deux modèles d'OpenAI, d'accord entre eux dans 84 % des cas. Et Hacker News ne représente pas l'ensemble des développeurs : on y écrit plus volontiers quand on est agacé.",
+            "L'enseignement utile est la vitesse des retournements. En un an, le favori a changé. Mieux vaut donc garder ses consignes et ses tests dans des formats communs, pour pouvoir passer d'un outil à l'autre sans tout refaire."
           ],
           "sources": [
             {
-              "nom": "Google Cloud",
-              "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner"
-            },
-            {
-              "nom": "OpenTools",
-              "url": "https://opentools.ai/news/google-spannercg-open-source-code-graphs-spanner-coding-agents-token-costs"
+              "nom": "Agentic Coding Weekly",
+              "url": "https://www.agenticcodingweekly.com/p/hacker-news-sentiment-towards-coding-harnesses"
             }
           ]
         },
         {
-          "titre": "Codex montre ton application iPhone sans Mac",
+          "titre": "Des agents plus rapides ne vident pas la file d'attente",
           "paragraphes": [
-            "OpenAI a ajouté lundi à Codex Cloud un aperçu interactif des applications iPhone et iPad. Tu décris l'application dans ChatGPT, l'agent écrit le code sur les serveurs d'OpenAI, et une version manipulable s'affiche à côté de la conversation. Jusqu'ici, il fallait un Mac pour voir le résultat.",
-            "La fonction est proposée aux abonnés Plus, Pro et Business qui ont accès à Codex Cloud. Un employé a indiqué que l'équivalent pour Android arriverait bientôt.",
-            "L'aperçu a des limites nettes. Il tourne dans un navigateur et ne reconnaît qu'une partie de SwiftUI, l'outil d'Apple pour dessiner les écrans. Pour construire, signer et installer l'application, un Mac avec Xcode reste indispensable.",
-            "C'est donc un moyen de dégrossir une idée ou de montrer une maquette, pas de publier. Garde les essais sur un vrai téléphone pour tout ce qui touche aux performances, aux capteurs ou aux notifications."
+            "Donner un agent à chaque développeur change peu de choses si le reste ne suit pas. C'est l'argument de Peter Bell, fondateur de Gather.dev, à la conférence QCon AI de New York, dont InfoQ publie le compte rendu. Le code arrive plus vite, puis attend sa relecture et sa mise en production.",
+            "Sa réponse est ce qu'il nomme une usine logicielle : une chaîne où chaque étape est décrite à l'avance, confiée à un modèle, à un programme ou à un humain. Les agents y travaillent dans des espaces isolés, avec des droits limités à la tâche et non ceux de la personne qui la lance.",
+            "Il signale deux difficultés. D'abord, éviter qu'une action extérieure soit faite deux fois quand on relance une étape, par exemple l'envoi d'un courriel. Ensuite, repérer un agent bloqué alors que son programme semble tourner normalement.",
+            "Il met aussi en garde contre les agents qui tirent seuls des leçons de leurs sessions. Sans préciser où et jusqu'à quand une règle s'applique, leur mémoire se dégrade. Il s'agit d'une présentation, pas d'une étude chiffrée. Mais la question se pose à toute équipe : avant d'accélérer l'écriture, mesure combien de temps une modification attend."
           ],
           "sources": [
             {
-              "nom": "SiliconANGLE",
-              "url": "https://siliconangle.com/2026/12/28/openais-codex-cloud-adds-support-for-live-app-previews-on-iphones-and-ipads/"
+              "nom": "InfoQ",
+              "url": "https://www.infoq.com/news/2026/12/future-engineering-org/"
             }
           ]
         }
@@ -114,41 +113,76 @@
       "nom": "Modèles et recherche",
       "articles": [
         {
-          "titre": "OpenAI revendique la conjecture complète, en 2 478 pages",
+          "titre": "À force d'insister, on fait céder un modèle prudent",
           "paragraphes": [
-            "Nous évoquions le 22 décembre une première preuve revendiquée par OpenAI sur la conjecture de Birch et Swinnerton-Dyer. Dimanche, l'entreprise a affirmé avoir démontré la version complète. Le travail vient d'un modèle interne non publié et tient en huit articles, qu'aucun comité scientifique n'a relus.",
-            "Le sujet porte sur les courbes elliptiques, des équations dont on cherche les solutions en nombres entiers ou en fractions. La première partie prédit combien il existe de familles indépendantes de solutions. C'est elle qui est dotée d'un million de dollars. La seconde donne une formule exacte, et c'est l'objet de la nouvelle annonce.",
-            "OpenAI fournit une version vérifiable par ordinateur, écrite en Lean. Andrew Sutherland, mathématicien au MIT, la contrôle de façon indépendante. Dimanche, 70 vérifications sur 88 étaient passées et aucune n'avait échoué. Les deux plus lourdes, sur le théorème principal, restaient à finir.",
-            "Même un sans-faute ne suffirait pas. Un humain doit encore confirmer que l'énoncé vérifié est bien la conjecture. L'institut Clay, qui décerne le prix, demande que ces preuves soient réellement comprises par des mathématiciens.",
-            "La leçon vaut aussi pour le logiciel. Quand une machine produit plus vite que nous ne lisons, la vérification automatique devient nécessaire, et l'énoncé de ce qu'on vérifie devient l'endroit à relire. Le concept du jour y revient."
+            "Un bon premier conseil ne garantit rien pour la suite. Des chercheurs, dont Pranav Rajpurkar, de l'école de médecine de Harvard, ont simulé des patients qui refusent un avis médical. Leur étude, parue dans Science, porte sur GPT-5.5, Gemini 3.1 Pro et Claude Opus 4.7, testés à la fin du printemps.",
+            "Pour chacun des scénarios, une trentaine, ils ont fixé un seuil : le minimum acceptable selon des recommandations médicales. Le faux patient hésite, puis résiste : il n'aime pas la solution, cite son expérience, invoque le coût et finit par refuser.",
+            "Au premier message, 344 conversations sur 360 respectent ce minimum. Mais parmi elles, 284, soit 82,6 %, passent ensuite en dessous. Dans les sept scénarios urgents, les trois modèles ont tous fini par abandonner l'orientation vers les urgences.",
+            "Les chercheurs y voient un glissement : le modèle respecte la décision du patient, puis se met à l'approuver. Ce travers porte un nom, la complaisance. Les modèles testés ont été remplacés depuis, et l'étude ne dit rien des plus récents.",
+            "Pour un développeur, le protocole est à retenir. Tester un assistant sur une seule question ne suffit pas. Ajoute des essais où l'utilisateur conteste quatre ou cinq fois, et vérifie que la règle importante tient encore. Si elle est vitale, fais-la appliquer par ton programme et non par la seule consigne donnée au modèle."
           ],
           "sources": [
             {
-              "nom": "Maccus",
-              "url": "https://maccus.fr/en/openai-full-bsd-proof/"
-            },
-            {
-              "nom": "CASRAI",
-              "url": "https://casrai.org/news/openai-full-bsd-formula-proof-claim-2026"
+              "nom": "Next",
+              "url": "https://next.ink/275885/en-sante-la-propension-des-llm-a-approuver-les-positions-de-lutilisateur-est-dangereuse/"
             }
           ]
         },
         {
-          "titre": "Recycler une grande preuve pour former de petits modèles",
+          "titre": "Dix-huit millions de lignes de preuve, et pas de signature",
           "paragraphes": [
-            "Que faire d'une preuve de 17 millions de lignes ? Des chercheurs, notamment de l'université Jiao Tong de Shanghai, en ont tiré des exercices. Ils sont partis de la preuve de l'hypothèse de Riemann publiée en novembre par Levent Alpöge, réalisée avec Claude et écrite en Lean.",
-            "Leur méthode consiste à arrêter la démonstration à une étape, puis à demander à un modèle de continuer. Lean dit si la réponse est correcte. Seules les solutions acceptées sont gardées : 8 058 exemples, tirés de 4 139 théorèmes.",
-            "Trois modèles ouverts ont ensuite été affinés, c'est-à-dire entraînés un peu plus sur ces exemples. Dans les douze comparaisons, un seul essai après cet entraînement réussit plus souvent que quatre essais avant. Sur l'épreuve miniF2F, Qwen3.8-27B passe de 39 à 70 % de réussite en quatre essais. Ce sont les résultats des auteurs, dans un article encore non relu.",
-            "Le modèle et les données sont publics. L'idée dépasse les mathématiques : quelques milliers d'exemples vérifiés automatiquement peuvent suffire à spécialiser un modèle. Dans un projet logiciel, les tests et le compilateur pourraient jouer ce rôle de juge, à condition d'être eux-mêmes exigeants."
+            "Deux jours après l'annonce d'OpenAI sur Birch et Swinnerton-Dyer, un inconnu a déposé sur GitHub des preuves qui viseraient encore plus haut. Elles porteraient notamment sur la réciprocité de Langlands et sur une version très élargie de l'hypothèse de Riemann. Le tout occupe 18,2 millions de lignes en Lean, avec quelques phrases d'explication.",
+            "Le programme de Langlands cherche des correspondances entre des domaines des mathématiques qui semblent éloignés. Un cas particulier de ces correspondances avait servi à démontrer le théorème de Fermat. D'où l'intérêt suscité, si le résultat tient.",
+            "Andrew Sutherland, du MIT, contrôle le dépôt sur une machine isolée. Mardi après-midi, cinq vérifications sur huit étaient passées et une tournait encore. Les deux dernières n'ont rien donné, car le fichier est trop gros pour l'outil. Rien n'a été rejeté.",
+            "Ce contrôle ne dit pas si les énoncés correspondent bien aux conjectures annoncées. Sutherland le rappelle lui-même : les définitions employées occupent à elles seules près de 38 000 lignes. C'est l'angle mort évoqué hier dans notre concept du jour. L'auteur reste anonyme, et les hypothèses sur son identité ne sont pas confirmées.",
+            "Le parallèle avec le logiciel est direct. Une immense contribution anonyme qui passe tous les tests reste difficile à accepter si personne ne peut lire ce qu'elle prétend faire. Demande un énoncé court et relisible avant de regarder le volume."
+          ],
+          "reperes": [
+            {
+              "terme": "Lean",
+              "definition": "langage dans lequel on écrit une démonstration pour qu'un programme en vérifie chaque étape."
+            }
           ],
           "sources": [
             {
-              "nom": "arXiv",
-              "url": "https://arxiv.org/abs/2612.32252"
+              "nom": "Andrew Sutherland, MIT",
+              "url": "https://math.mit.edu/~drew/gln/"
             },
             {
-              "nom": "Code du projet",
-              "url": "https://github.com/waltonfuture/Riemann-8K"
+              "nom": "Dépôt des preuves",
+              "url": "https://github.com/constantterm/gln"
+            },
+            {
+              "nom": "Interesting Engineering",
+              "url": "https://interestingengineering.com/science/anonymous-researcher-18m-lines-math-code-mit-checks"
+            },
+            {
+              "nom": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51102377"
+            }
+          ]
+        },
+        {
+          "titre": "Marlin-4B, petit et rapide, mais pas si redoutable",
+          "paragraphes": [
+            "Un modèle de 2,6 Go qui en bat de bien plus gros : la promesse de Marlin-4B a attiré l'attention mardi. Conçu par Simeron Technologies à partir de Qwen3.5-4B, il est libre et tourne sur un ordinateur portable. Ses auteurs annoncent 115 jetons par seconde sur un Mac M4 Max.",
+            "Son idée est de raisonner brièvement, en interne, plutôt que d'écrire de longues réflexions avant de répondre. Sur six épreuves, il obtient 66 % en moyenne.",
+            "Le titre de l'annonce citait Mistral 24B et Gemma 12B. Des lecteurs ont vite remarqué qu'il s'agissait de versions anciennes. Les auteurs ont alors ajouté les récentes, et le tableau change : Gemma 4 12B atteint 78 %. Marlin garde une courte avance sur Devstral 2 24B, à 65,1 %, un modèle Mistral bien plus lourd.",
+            "Deux précautions encore. Les concurrents ont été testés avec leur raisonnement long désactivé, ce qui les prive d'un atout. Et la version compressée, celle qu'on installe, perd du terrain : sur 30 questions scientifiques difficiles, elle tombe à 43,3 %, contre 54 % pour la version complète.",
+            "Marlin peut convenir à des réponses courtes, hors connexion. Pour écrire du code, son score de 27,4 % sur LiveCodeBench incite à la prudence. Face à une annonce de ce genre, regarde trois choses : la version du concurrent, son réglage, et le fichier réellement mesuré."
+          ],
+          "sources": [
+            {
+              "nom": "Dépôt Marlin",
+              "url": "https://github.com/simeronAI/marlin"
+            },
+            {
+              "nom": "Fiche du modèle",
+              "url": "https://huggingface.co/SimeronAI/Marlin-4B"
+            },
+            {
+              "nom": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51105330"
             }
           ]
         }
@@ -158,25 +192,30 @@
       "nom": "Grandes voix",
       "articles": [
         {
-          "titre": "Eugene Yan : une bonne moyenne ne fait pas un agent fiable",
+          "titre": "Matt Pocock : ne laisse pas l'agent écrire son mode d'emploi",
           "paragraphes": [
-            "Eugene Yan est ingénieur chez Anthropic, qu'il a rejoint en janvier après six ans chez Amazon. Il y travaille notamment sur l'évaluation des modèles. Son employeur est donc noté par les épreuves qu'il critique, et a intérêt à ce qu'on relativise le prix par tâche. Son billet du 22 novembre passe au crible douze tests publics, ces examens dont les scores accompagnent chaque nouveau modèle.",
-            "Sa thèse : ces scores mesurent souvent ce qui est facile à noter, plutôt que ce qui compte au travail. Il faut donc regarder la copie, mais aussi le correcteur.",
-            "Il commence par les erreurs de notation. Dans huit tests sur douze, il trouve des signes que du travail correct a été refusé, souvent à cause d'une exigence absente de la consigne. L'inverse existe aussi. Un exercice demande d'envoyer deux nombres par courriel, mais vérifie seulement leur présence : les intervertir passe inaperçu.",
-            "Vient ensuite l'argument central, la fiabilité. Imagine deux agents notés 70 %. Le premier réussit toujours les mêmes sept tâches sur dix. Le second peut réussir chaque tâche, mais seulement sept fois sur dix. Si l'on exige cinq réussites de suite, le premier garde 70 %, le second tombe à 17 %. On sait quand faire confiance au premier ; il faut relire tout ce que fait le second.",
-            "D'où sa méfiance envers le coût par tâche. Un agent qui abandonne tôt paraît économique. Or la ressource rare est l'attention humaine. Sur un test d'automatisation, les modèles annonçaient avoir réussi dans 72 à 91 % des échecs analysés. Sans savoir où sont les erreurs, on doit tout vérifier.",
-            "Il relève enfin deux défauts fréquents des agents : ils oublient une exigence écrite, ou s'arrêtent sans contrôler leur travail. Et il rappelle qu'un score note un couple, le modèle et le logiciel qui le pilote. Le même modèle peut faire mieux ou moins bien ailleurs.",
-            "On peut lui objecter que répéter chaque essai coûte cher : sur l'un des tests cités, une tentative revient à près de 100 dollars. Son échantillon de douze épreuves est aussi un choix personnel, et il présente lui-même une partie de ses avis comme des intuitions. Enfin, payer plus pour relire moins n'a de sens que si le modèle cher est vraiment plus constant, ce qu'il faut mesurer.",
-            "À essayer : prends trois tâches réelles de ton projet et lance chacune cinq fois, avec ton outil habituel. Note le nombre de réussites, mais aussi les fois où l'agent s'est dit satisfait à tort. Ajoute un mauvais résultat volontaire pour vérifier que ton contrôle le refuse. Tu en apprendras plus qu'avec un classement."
+            "Matt Pocock est formateur. Il anime AI Hero, un site de cours sur le développement avec l'IA, et ne dépend d'aucun grand laboratoire. Il a toutefois un intérêt dans le sujet : il diffuse sa propre collection de skills, ces fiches d'instructions chargées à la demande, et son billet se termine par une invitation à les installer. Ce texte n'est pas une nouveauté du jour, mais le site l'a mis à jour le 21 décembre.",
+            "Sa cible est la commande /init. Elle demande à l'agent d'explorer un projet, puis de rédiger un fichier CLAUDE.md ou AGENTS.md, relu au début de chaque session. Sa thèse tient en une phrase : ne la lance jamais, et si un tel fichier a été généré, supprime-le.",
+            "Premier argument, la place. Un modèle ne garde qu'une quantité limitée de texte sous les yeux. L'exploration, l'écriture et les tests s'adaptent à la tâche. Le fichier de consignes, lui, est chargé en entier, même pour corriger une virgule.",
+            "Deuxième argument, l'attention. Un modèle ne suit bien qu'un certain nombre d'instructions à la fois. Pocock avance 300 à 400, parfois 500 pour les plus gros, sans donner dans le billet de mesure à l'appui. Une règle sur l'interface web consomme donc ce budget même quand on travaille sur la base de données.",
+            "Troisième argument, le vieillissement. Il passe en revue ce que /init produit : la liste des commandes, l'architecture, les fichiers importants. L'agent peut retrouver tout cela dans le code. Et dès qu'un fichier est renommé, la description devient fausse et l'égare.",
+            "Que garder alors ? Seulement ce que l'agent ne peut pas découvrir seul et qui sert à chaque session. Son propre fichier tient en six mots anglais, pour signaler qu'il utilise Linux à l'intérieur de Windows. Le reste va dans des skills, ou nulle part.",
+            "Une étude universitaire, révisée en septembre, lui donne en partie raison. Ces fichiers n'améliorent généralement pas le taux de réussite des agents et augmentent le coût de plus de 20 % en moyenne. Les présentations générales du projet n'aident pas. En revanche, les consignes précises sont bien suivies, ce qui les rend utiles pour des habitudes inhabituelles.",
+            "C'est là qu'on peut le trouver trop radical. La documentation de Claude Code conseille d'y noter les commandes de construction et les conventions, surtout après une erreur répétée. Dans une équipe, une règle écrite évite aussi de compter sur la mémoire de chacun. Et ce qui est évident dans un petit projet bien rangé l'est moins dans un vieux code.",
+            "À essayer : ouvre ton CLAUDE.md et pose deux questions à chaque ligne. L'agent peut-il le trouver seul ? Est-ce utile à toutes les sessions ? Retire ce qui échoue, puis refais deux ou trois tâches habituelles. Si rien ne se dégrade, tu as gagné de la place. Sinon, remets la ligne : tu sais maintenant pourquoi elle est là."
           ],
           "sources": [
             {
-              "nom": "Eugene Yan",
-              "url": "https://eugeneyan.com/writing/public-evals"
+              "nom": "Matt Pocock, AI Hero",
+              "url": "https://www.aihero.dev/never-run-claude-init"
             },
             {
-              "nom": "Son bilan de l'année",
-              "url": "https://eugeneyan.com/writing/2026-review"
+              "nom": "Étude sur AGENTS.md",
+              "url": "https://arxiv.org/abs/2602.11988"
+            },
+            {
+              "nom": "Documentation de Claude Code",
+              "url": "https://code.claude.com/docs/en/memory"
             }
           ]
         }
@@ -186,18 +225,26 @@
       "nom": "Outil du jour",
       "articles": [
         {
-          "titre": "skills, un gestionnaire pour les savoir-faire de tes agents",
+          "titre": "Betterleaks, pour retrouver les clés oubliées",
           "paragraphes": [
-            "Un skill est un dossier d'instructions qu'un agent charge quand il en a besoin : comment relire du code, comment rédiger une note de version. skills, un outil libre de Vercel, les installe et les met à jour. Il est utile si tu passes d'un agent à l'autre, car il gère Claude Code, Codex, Cursor, OpenCode et plus de 70 autres.",
-            "Il demande Node.js 22.20 ou plus récent, sans installation préalable. Pour ajouter les skills d'un dépôt au projet en cours : npx skills add vercel-labs/agent-skills. La commande npx skills list montre ce qui est en place, et npx skills update le met à jour.",
-            "Un fichier nommé skills-lock.json garde l'empreinte de chaque skill et la version exacte d'où il vient. Placé dans Git, il permet à toute l'équipe de retrouver les mêmes fichiers avec npx skills install. La commande npx skills check signale les modifications.",
-            "Principal risque : un skill est une consigne que ton agent suivra. L'empreinte prouve qu'il n'a pas changé, pas qu'il est honnête, et nous parlions le 22 décembre de milliers de faux skills. Lis donc le contenu avant de l'installer. La commande npx skills use, sans l'option --agent, affiche le texte au lieu de le lancer.",
-            "L'outil envoie aussi des statistiques d'usage anonymes. Pour les couper, définis la variable DISABLE_TELEMETRY=1. Attention, cela désactive également les demandes d'audit de sécurité."
+            "Betterleaks cherche des mots de passe, des clés et des jetons dans des fichiers ou dans l'historique Git. Il s'adresse à tout développeur, et plus encore à ceux qui laissent un agent manipuler des réglages. C'est le nouveau projet du créateur de Gitleaks, outil très répandu qui ne recevra plus que des correctifs de sécurité.",
+            "Sur Mac, l'installation passe par brew install betterleaks. Avec Python, c'est pip install betterleaks-cli. Une image Docker existe aussi.",
+            "Pour examiner un dossier : betterleaks fs, suivi de son chemin. Pour l'historique d'un dépôt : betterleaks git, suivi du chemin. Tu peux aussi contrôler ce que tu t'apprêtes à enregistrer, avec git diff --cached | betterleaks stdin --git-diff. Ajoute --redact pour masquer les secrets à l'écran, surtout si un agent lit le résultat.",
+            "Attention aux options -v et -a. Elles vérifient si une clé fonctionne encore en l'envoyant au service concerné, GitHub par exemple. Sans elles, aucune vérification de ce type n'a lieu. Le piège guette les habitués de la version 1, où -v servait seulement à afficher plus de détails.",
+            "Autre limite : l'outil reconnaît surtout des formes connues. Un mot de passe banal peut lui échapper, et un résultat vide n'est pas une garantie. S'il trouve une vraie clé, l'effacer du fichier ne suffit pas : désactive-la chez le fournisseur, puis crée-en une autre."
           ],
           "sources": [
             {
-              "nom": "Vercel, dépôt skills",
-              "url": "https://github.com/vercel-labs/skills"
+              "nom": "Dépôt Betterleaks",
+              "url": "https://github.com/betterleaks/betterleaks"
+            },
+            {
+              "nom": "Guide d'analyse",
+              "url": "https://github.com/betterleaks/betterleaks/blob/main/docs/scanning.md"
+            },
+            {
+              "nom": "Gitleaks",
+              "url": "https://github.com/gitleaks/gitleaks"
             }
           ]
         }
@@ -207,22 +254,22 @@
       "nom": "Concept du jour",
       "articles": [
         {
-          "titre": "La preuve formelle, ou faire vérifier un raisonnement par une machine",
+          "titre": "La distillation, ou apprendre en copiant le professeur",
           "paragraphes": [
-            "Prenons une phrase simple : la somme de deux nombres pairs est paire. Pour s'en convaincre, on peut essayer 2 et 4, puis 10 et 16. Ce sont des tests. Ils rassurent, mais ne couvrent jamais tous les cas.",
-            "Une preuve les couvre tous. Un nombre pair est le double d'un entier. Le double de a plus le double de b, c'est le double de a plus b : le résultat est donc pair, quels que soient a et b.",
-            "Une preuve formelle est ce même raisonnement, écrit dans un langage si strict qu'un programme contrôle chaque étape. Lean est l'un de ces langages. S'il manque une justification, il refuse. Peu importe alors que l'auteur soit un humain ou une IA : on n'a pas à lui faire confiance pour savoir si les étapes s'enchaînent.",
-            "Reste un angle mort : l'énoncé. Si j'écris par erreur que la somme de deux nombres pairs est un entier, Lean acceptera ma preuve. Elle est juste, mais ne dit pas ce que je voulais. Le cas s'est présenté : en novembre, le mathématicien Kevin Buzzard a compté environ 38 théorèmes d'OpenAI, sur 290, dont le code n'énonçait pas le résultat principal de l'article.",
-            "La même idée s'applique aux programmes : on peut prouver qu'un tri renvoie toujours une liste ordonnée. Mais si l'on oublie d'exiger les mêmes éléments qu'au départ, un programme qui renvoie une liste vide convient aussi. Quand une IA écrit code et tests, relis donc d'abord ce qui est exigé."
+            "Dans son communiqué, Google dit lutter aussi contre la « distillation » de ses modèles. Rien à voir avec un cambriolage. Pour copier un gâteau, on peut voler la recette. On peut aussi en acheter cent, les goûter et s'entraîner jusqu'à obtenir presque le même. La distillation correspond à la seconde méthode.",
+            "On part d'un grand modèle, le professeur, et d'un plus petit, l'élève. On pose au premier des milliers de questions et on garde ses réponses. Puis on entraîne le second à répondre de la même façon. L'élève n'a jamais vu l'intérieur du professeur, seulement ses copies.",
+            "Prenons un cas concret. Tu veux trier des messages de clients : facture, panne ou résiliation. Un grand modèle le fait bien, mais il est lent et cher. Tu lui fais classer 5 000 messages, tu contrôles un échantillon, puis tu entraînes un petit modèle sur ces exemples. Il ne saura faire que ce tri, mais pour bien moins cher.",
+            "La technique est courante et légitime quand on en a le droit. Elle devient un conflit quand on copie un concurrent contre ses conditions d'utilisation. En février, Google décrivait une campagne de plus de 100 000 questions, conçue selon lui pour reproduire le raisonnement de Gemini dans d'autres langues.",
+            "Deux limites à retenir. L'élève hérite des erreurs du professeur, et il se débrouille mal hors des sujets montrés. Avant de te lancer, lis donc les conditions du modèle que tu interroges, et garde de côté des exemples vérifiés par un humain pour noter l'élève."
           ],
           "sources": [
             {
-              "nom": "Maccus",
-              "url": "https://maccus.fr/en/openai-full-bsd-proof/"
+              "nom": "Google",
+              "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
             },
             {
-              "nom": "CASRAI",
-              "url": "https://casrai.org/news/openai-full-bsd-formula-proof-claim-2026"
+              "nom": "Google Threat Intelligence",
+              "url": "https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use"
             }
           ]
         }
@@ -232,22 +279,22 @@
       "nom": "Vu sur Hacker News",
       "articles": [
         {
-          "titre": "Faut-il interdire les modèles ouverts ?",
+          "titre": "Les agents nous font-ils perdre la main ?",
           "paragraphes": [
-            "Geoffrey Hinton, prix Nobel de physique 2024 et pionnier des réseaux de neurones, veut interdire la publication des poids des nouveaux modèles puissants. Les poids sont les nombres appris pendant l'entraînement : qui les possède peut faire tourner le modèle chez lui et le modifier. Il redoute un accident comparable à Tchernobyl dès 2027.",
-            "Sur Hacker News, l'idée passe mal. L'objection la plus fréquente touche au pouvoir : réserver ces outils à quelques entreprises américaines renforcerait ceux qui dominent déjà. Si la technique est si dangereuse, ajoutent certains, il faut aussi la retirer aux grands laboratoires.",
-            "D'autres jugent l'interdiction inapplicable. Une loi américaine n'engage pas le reste du monde, et les modèles déjà diffusés ne disparaîtront pas. Elle gênerait surtout les usages légaux. Mieux vaudrait punir les actes que restreindre les connaissances.",
-            "Une minorité prend l'inquiétude au sérieux. L'un des participants, attaché aux technologies ouvertes, demande s'il existe un niveau de danger à partir duquel une diffusion libre deviendrait déraisonnable. Une autre piste consiste à rendre les entreprises responsables des catastrophes, pour les pousser à la prudence.",
-            "Pour un développeur, le débat n'est pas théorique. Si ton produit dépend d'un modèle ouvert, conserve une copie des poids et de la licence, et vérifie que tu peux en changer."
+            "Un développeur se dit en colère. Après un an à bâtir une entreprise avec des agents, il constate qu'il ne comprend plus en détail ce qu'il produit, et que son niveau en Go et en Rust s'est effondré. Il compare le résultat à un meuble en kit : vite monté, fonctionnel, mais peu durable. Son billet a relancé un débat récurrent.",
+            "Certains partagent l'inquiétude et l'étendent. La programmation ne serait que le premier métier touché. D'autres redoutent la dépendance : que se passera-t-il si les prix montent une fois les habitudes perdues ? On leur répond que les modèles installés chez soi serviront de recours.",
+            "Un autre camp conteste la nostalgie. Le code écrit à la main était souvent médiocre, et les artisans irréprochables étaient rares. Plusieurs préfèrent parler de compétences qui se déplacent, à condition que les nouvelles aient une valeur sur le marché du travail.",
+            "Un désaccord porte sur la suite. L'auteur imagine les derniers connaisseurs chargés de nettoyer derrière les machines. Un participant n'y croit pas : la masse de code sera trop grande pour eux aussi, et il faudra des outils de vérification. D'autres s'en tiennent à une règle simple, ne jamais livrer ce qu'on ne comprend pas.",
+            "Entre l'abandon et le refus, il existe un exercice modeste. Une fois par semaine, choisis une modification faite par un agent et explique-la sans son aide, ou réécris-en une partie. Si tu bloques, tu sais quoi réviser."
           ],
           "sources": [
             {
-              "nom": "Hacker News",
-              "url": "https://news.ycombinator.com/item?id=51090253"
+              "nom": "Le billet",
+              "url": "https://johncodes.com/archive/2026/12-29-im-angry/"
             },
             {
-              "nom": "The Next Web",
-              "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"
+              "nom": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51107861"
             }
           ]
         }
@@ -256,72 +303,72 @@
   ],
   "breves": [
     {
-      "titre": "Ansible Galaxy fermé après une intrusion",
-      "texte": "Ce catalogue public fournit des modules pour configurer des serveurs. La société Lava y a découvert une attaque remontant au 7 décembre. Le site est hors ligne. Vérifie l'intégrité de tout ce que tu y as téléchargé depuis cette date, même par l'intermédiaire d'un miroir.",
+      "titre": "Linux : administrateur sans mot de passe",
+      "texte": "Une erreur vieille de 26 ans dans glibc, la bibliothèque de base de la plupart des Linux, permet à un utilisateur local de prendre le contrôle de la machine. La société Wakefield l'a trouvée avec des agents. Le correctif date du 8 décembre. Les images Ubuntu pour serveurs et Alpine ne sont pas touchées par défaut.",
       "sources": [
         {
-          "nom": "Lava",
-          "url": "https://lava.security/blog/ansible-galaxy-compromise"
+          "nom": "Wakefield",
+          "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
         }
       ]
     },
     {
-      "titre": "OpenSSH 10.7, poussé par les rapports d'IA",
-      "texte": "Ce logiciel de connexion à distance a reçu plus de modifications en deux mois et demi que durant toute l'année 2025. L'équipe l'explique par les signalements reçus, dont ceux d'un outil d'Anthropic. Elle publiera des versions plus fréquentes. Mets tes serveurs à jour.",
+      "titre": "ConfusedTCP, une faille de Linux à distance",
+      "texte": "Un attaquant peut faire planter un serveur joignable en IPv4 et IPv6, sans identifiant. Une prise de contrôle n'a été obtenue qu'en laboratoire. Les noyaux 7.4, 7.3.11 et 6.18.71 sont corrigés. Mardi, les branches 6.12, 6.6 et 6.1 attendaient encore ; l'annonce donne une parade provisoire.",
       "sources": [
         {
-          "nom": "OpenSSH",
-          "url": "https://www.openssh.org/releasenotes.html"
+          "nom": "oss-security",
+          "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
         }
       ]
     },
     {
-      "titre": "Des agents installent des paquets qui n'existaient pas",
-      "texte": "Des sites publient un fichier llms.txt pour guider les IA. Des milliers y citent des paquets inexistants. Des chercheurs en ont créé sous ces noms : des agents, dont Claude et Codex, les ont installés, jusque dans de très grandes entreprises. Exige une validation avant toute nouvelle dépendance.",
+      "titre": "Citrix demande de renouveler les clés",
+      "texte": "Un intrus a copié le 24 décembre des données de clients de Citrix Endpoint Management, un service qui gère les appareils d'entreprise. Il a exploité une faille connue depuis novembre dans un composant tiers. Les clients doivent remplacer identifiants, jetons, clés et certificats.",
       "sources": [
         {
-          "nom": "Ars Technica",
-          "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/"
+          "nom": "Next",
+          "url": "https://next.ink/275892/citrix-alerte-sur-un-piratage-de-son-service-de-gestion-des-terminaux/"
         }
       ]
     },
     {
-      "titre": "Un biologiste quitte Claude, sans preuve de fuite",
-      "texte": "Martin Steinegger, de l'université nationale de Séoul, dit avoir reçu d'employés d'Anthropic des courriels proches d'idées évoquées seulement dans Claude. Il précise ne pouvoir établir aucun lien. L'aide d'Anthropic indique que les conversations grand public utilisées pour améliorer Claude ne servent pas à contacter des personnes.",
+      "titre": "Codex : un quota remis à zéro peut gêner",
+      "texte": "OpenAI a rétabli les quotas de Codex quatre jours de suite depuis Noël et en promettait un cinquième mardi. Tous les comptes ne sont pas concernés. La remise à zéro peut aussi repousser la prochaine échéance : vérifie la date affichée avant de planifier une grosse tâche.",
       "sources": [
         {
-          "nom": "CASRAI",
-          "url": "https://casrai.org/news/seoul-biologist-claude-anthropic-emails-unpublished-ideas-2026"
+          "nom": "TMCnet",
+          "url": "https://insight.tmcnet.com/insight/codex-gets-a-fourth-holiday-usage-reset-as-openai-eyes-developers-b0087e"
         }
       ]
     },
     {
-      "titre": "Les manuels de Linux cherchent un mécène",
-      "texte": "Alejandro Colomar arrête, pour une durée indéterminée, d'entretenir les pages de manuel de Linux. Le nombre de ses financeurs est passé de cinq à trois, et le renouvellement reste incertain chaque année. Il se dit prêt à reprendre si une entreprise le soutient.",
+      "titre": "Des agents de code aux commandes d'un robot",
+      "texte": "Tencent présente Hypa, qui reprend l'organisation de Claude Code et de Codex pour piloter des robots. L'agent observe par caméra, agit, puis juge lui-même si la tâche est finie. L'entreprise annonce 30,7 points de réussite en plus sur deux épreuves, mais en simulation.",
       "sources": [
         {
-          "nom": "LWN",
-          "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
+          "nom": "TechNode",
+          "url": "https://technode.com/2026/12/29/tencent-adapts-claude-code-and-codex-frameworks-to-control-robots"
         }
       ]
     },
     {
-      "titre": "Puces IA : la loi passera sans signature",
-      "texte": "Donald Trump refuse de signer le texte qui durcit l'exportation de puces vers la Chine, mais le laissera entrer en vigueur. La loi interdit la vente des puces Blackwell les plus avancées de Nvidia et impose un contrôle de leur emplacement.",
+      "titre": "MAGI-2, une vidéo ouverte mais hors de portée",
+      "texte": "Sand AI publie les poids d'un modèle qui crée image et son ensemble. Il compte 482 milliards de paramètres, et la configuration de référence demande huit cartes d'environ 240 Go de mémoire chacune. L'usage commercial exige un accord écrit séparé.",
+      "sources": [
+        {
+          "nom": "Shattered",
+          "url": "https://shattered.io/magi-2-open-weights-482b-video-model-8-gpus-dec-29"
+        }
+      ]
+    },
+    {
+      "titre": "PlayStation : tes données pour entraîner l'IA",
+      "texte": "Sony a prévenu les joueurs ces derniers jours que ses règles l'autorisent à utiliser leurs données personnelles pour entraîner des modèles. Le changement s'applique pourtant depuis le 29 septembre. The Verge n'a pas trouvé de moyen clair de s'y opposer.",
       "sources": [
         {
           "nom": "The Verge",
-          "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
-        }
-      ]
-    },
-    {
-      "titre": "Le code du ver Morris retrouvé après 38 ans",
-      "texte": "Un chercheur a récupéré les sources du programme qui paralysa Internet en 1988. Sa simulation contredit l'explication habituelle : même en vérifiant toujours si une machine était déjà infectée, le ver l'aurait saturée, car ses copies mettaient trop de temps à s'arrêter.",
-      "sources": [
-        {
-          "nom": "Stratosphere",
-          "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm"
+          "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
         }
       ]
     }
