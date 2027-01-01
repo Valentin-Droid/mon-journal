@@ -20,6 +20,9 @@
     ],
     "2026-12-31": [
       "tgk, des images et des pages web dans le terminal"
+    ],
+    "2027-01-01": [
+      "unkernel, un Linux qui démarre dans un onglet"
     ]
   },
   "Concept du jour": {
@@ -43,6 +46,9 @@
     ],
     "2026-12-31": [
       "La clé publique, ou donner le cadenas sans donner la clé"
+    ],
+    "2027-01-01": [
+      "Le mélange d'experts, ou ne réveiller que les bonnes personnes"
     ]
   },
   "Grandes voix": {
@@ -67,6 +73,9 @@
     ],
     "2026-12-31": [
       "Felix Rieseberg : demander plus à l'IA, pas seulement plus vite"
+    ],
+    "2027-01-01": [
+      "Brendan Gregg : l'IA trouve les lenteurs, encore faut-il la noter"
     ]
   }
 }
