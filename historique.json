@@ -23,6 +23,9 @@
     ],
     "2027-01-01": [
       "unkernel, un Linux qui démarre dans un onglet"
+    ],
+    "2027-01-02": [
+      "AgentsView, le carnet de bord de tes agents"
     ]
   },
   "Concept du jour": {
@@ -49,6 +52,9 @@
     ],
     "2027-01-01": [
       "Le mélange d'experts, ou ne réveiller que les bonnes personnes"
+    ],
+    "2027-01-02": [
+      "L'apprentissage en contexte, ou apprendre sans rien retenir"
     ]
   },
   "Grandes voix": {
@@ -76,6 +82,9 @@
     ],
     "2027-01-01": [
       "Brendan Gregg : l'IA trouve les lenteurs, encore faut-il la noter"
+    ],
+    "2027-01-02": [
+      "Armin Ronacher : un agent a le droit d'inventer, s'il peut se tromper"
     ]
   }
 }
